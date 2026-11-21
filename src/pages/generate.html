@@ -36,6 +36,12 @@
             color: aliceblue;
             border-radius: 2px
         }
+
+        .theme_select_container {
+            margin-top: 10px
+        }
+
+
     </style>
     <link rel="stylesheet" href="/assets/css/global.css">
     <script src="/scripts/generate.js" defer></script>
@@ -61,6 +67,18 @@
 
                 <input type="text" id="username" name="username" required>
                 <input type="submit" id="generate" value="Generate">
+                
+                <div class="theme_select_container">
+                     <label>
+                    <input type="radio" id="theme_selector" name="theme" value="dark" checked>
+                    Dark
+                </label>
+                <label>
+                    <input type="radio" id="theme_selector" name="theme" value="light">
+                    Light
+                </label>
+                </div>
+               
             </form>
         </div>
         <div class="code_showcase_container">

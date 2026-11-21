@@ -4,10 +4,10 @@ import path from "path";
 import helmet from "helmet"
 
 import handleCardDelivery from "./api/card"
-
 config();
 
 const PORT = process.env.PORT || 3000;
+const TRUST_PROXY = process.env.TRUST_PROXY || "false";
 
 const pagesFolder = path.join(__dirname, "pages");
 const assetsFolder = path.join(__dirname,"assets");
@@ -23,6 +23,10 @@ const app = express();
 // for security
 app.use(helmet());
 app.disable("x-powered-by");
+
+if (TRUST_PROXY !== "false") {
+    app.set("trust proxy", TRUST_PROXY === "true" ? "loopback" : TRUST_PROXY)
+}
 
 // main page
 
