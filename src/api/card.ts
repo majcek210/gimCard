@@ -5,6 +5,7 @@ import { fetchUserStats } from "../github/fetch-user";
 import { toStatsData } from "../lib/stats/convert"
 import rateLimit from "../lib/app/ratelimiter"
 import { MAX_REQUEST } from "../lib/app/ratelimiter";
+import type { CardStyle } from "../lib/card/renderer"
 
 
 const USERNAME_REGEX = /^[a-zA-Z0-9-]{1,39}$/; //idk where did i find this.
@@ -33,6 +34,7 @@ export default async function handleCardDelivery(req: any, res: any, next: any) 
 
     const username = url.searchParams.get("username") ?? "";
     const theme = url.searchParams.get("theme") ?? "dark";
+    const style = url.searchParams.get("card_style") ?? "classic"
 
 
     const commits = (url.searchParams.get("commits") || "true") === "true"
@@ -56,7 +58,7 @@ export default async function handleCardDelivery(req: any, res: any, next: any) 
     } else {
         try {
             const user = await fetchUserStats(username);
-            svg = renderStatsCard(toStatsData(user), themes[theme], compact)
+            svg = renderStatsCard(toStatsData(user), themes[theme], compact, style as CardStyle)
         } catch(err) {
             console.log("Error: "+ err)
             svg = renderErrorCard("Couldnt not render this user.")

@@ -4,21 +4,24 @@ const showcacseContainer = document.getElementById("preview-container")
 const cardPreview = document.getElementById("card-preview")
 const usernameInput = document.getElementById("username")
 const copyCodeButton = document.getElementById("copy_btn_code")
+
 const themeSelect = document.getElementsByName("theme")
+const cardStyleSelect = document.getElementById("card_style")
 
 //properties
 const commits = document.getElementById("commits")
 const totalstars = document.getElementById("total_stars")
 const pull_requests = document.getElementById("pull_requests")
-const displayname = document.getElementById("pull_requests")
 
 //showcase
 const showcase_format = document.getElementById("showcase_format")
+
 
 form.addEventListener("submit", (event) => {
     event.preventDefault();
 
     const username = usernameInput.value.trim();
+    const cardStyle = cardStyleSelect?.value || "classic"
     const isThemeSelected = document.querySelector('input[name="theme"]:checked')
 
     if (!username) {
@@ -39,14 +42,13 @@ form.addEventListener("submit", (event) => {
         commits: String(commits.checked),
         stars: String(totalstars.checked),
         pull_requests: String(pull_requests.checked),
-        displayname: String(displayname.checked)
+        card_style: cardStyle
     })
 
 
     const imageUrl = `${window.location.origin}/api/generate?${params}`
 
     let codeContent = "Failed to load."
-    console.log(showcase_format.value)
     switch (showcase_format.value) {
         case "markdown":
             codeContent = `![image](${imageUrl})`

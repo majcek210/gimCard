@@ -39,6 +39,10 @@ app.get("/selfhost", (req, res) => {
     res.sendFile(getPage("selfhost"))
 })
 
+app.get("/changelog", (req, res) => {
+    res.sendFile(getPage("changelog"))
+})
+
 // card webpage
 app.get("/generate", (req,res) => {
     res.sendFile(getPage("generate"))
