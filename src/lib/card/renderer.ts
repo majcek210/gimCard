@@ -22,12 +22,16 @@ export interface StatsData {
     prs: number;
 }
 
-export function renderStatsCard(data: StatsData, theme: Theme): string {
+export interface statData {
+  
+}
+
+export function renderStatsCard(data: StatsData, theme: Theme, enabled: Record<string, boolean>): string {
     const body = [
     `<text x="25" y="35" fill="${theme.title}" font-size="18" font-weight="bold">${escapeXml(data.name)} GitHub stats</text>`,
-    statRow("Total stars", data.stars, 70, theme),
-    statRow("Commits", data.commits, 95, theme),
-    statRow("Pull requests", data.prs, 120, theme),
+    enabled.stars ? statRow("Total stars", data.stars, 70, theme) : "",
+    enabled.commits ? statRow("Commits", data.commits, 95, theme) : "",
+    enabled.pull_requests ? statRow("Pull requests", data.prs, 120, theme) : ""
   ].join("\n");
 
   return svgWrapper(300, 150, theme, body)

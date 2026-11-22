@@ -34,8 +34,21 @@ export default async function handleCardDelivery(req: any, res: any, next: any) 
     const username = url.searchParams.get("username") ?? "";
     const theme = url.searchParams.get("theme") ?? "dark";
 
-    let svg: string;
 
+    const commits = (url.searchParams.get("commits") || "true") === "true"
+    const stars = (url.searchParams.get("stars") || "true") === "true"
+    const pull_requests = (url.searchParams.get("pull_requests") || "true") === "true"
+    const displayname = (url.searchParams.get("displayname") || "true") === "true"
+
+    const compact = {
+        commits,
+        stars,
+        pull_requests,
+        displayname
+    }
+
+
+    let svg: string;
     if (!USERNAME_REGEX.test(username)) {
         svg = renderErrorCard("Invalid username!")
     }else if (!(theme in themes)){
@@ -43,7 +56,7 @@ export default async function handleCardDelivery(req: any, res: any, next: any) 
     } else {
         try {
             const user = await fetchUserStats(username);
-            svg = renderStatsCard(toStatsData(user), themes[theme])
+            svg = renderStatsCard(toStatsData(user), themes[theme], compact)
         } catch(err) {
             console.log("Error: "+ err)
             svg = renderErrorCard("Couldnt not render this user.")

@@ -6,17 +6,62 @@ const usernameInput = document.getElementById("username")
 const copyCodeButton = document.getElementById("copy_btn_code")
 const themeSelect = document.getElementsByName("theme")
 
+//properties
+const commits = document.getElementById("commits")
+const totalstars = document.getElementById("total_stars")
+const pull_requests = document.getElementById("pull_requests")
+const displayname = document.getElementById("pull_requests")
+
+//showcase
+const showcase_format = document.getElementById("showcase_format")
+
 form.addEventListener("submit", (event) => {
     event.preventDefault();
 
     const username = usernameInput.value.trim();
-    const theme = document.querySelector('input[name="theme"]:checked').value;
+    const isThemeSelected = document.querySelector('input[name="theme"]:checked')
 
-    const url = `${window.location.origin}/api/generate?username=${encodeURIComponent(username)}&theme=${encodeURIComponent(theme)}`;
+    if (!username) {
+        alert("Please enter username!")
+        return
+    }
+    if (!isThemeSelected) {
+        alert("Please select a theme")
+        return
+    }
 
-    code.textContent = `<img src="${url}" alt="Gimcard" />`;
+    const theme = isThemeSelected.value;
 
-    cardPreview.src = url
+    const params = new URLSearchParams({
+        username,
+        theme,
+
+        commits: String(commits.checked),
+        stars: String(totalstars.checked),
+        pull_requests: String(pull_requests.checked),
+        displayname: String(displayname.checked)
+    })
+
+
+    const imageUrl = `${window.location.origin}/api/generate?${params}`
+
+    let codeContent = "Failed to load."
+    console.log(showcase_format.value)
+    switch (showcase_format.value) {
+        case "markdown":
+            codeContent = `![image](${imageUrl})`
+            break
+        case "html":
+            codeContent = `<img src="${imageUrl}" alt="Gimcard" />`
+            break
+        default:
+            codeContent = imageUrl
+            break
+    }
+
+    code.textContent = codeContent;
+
+    cardPreview.src = imageUrl
     showcacseContainer.hidden = false
     copyCodeButton.hidden = false
     

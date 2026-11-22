@@ -41,6 +41,29 @@
             margin-top: 10px
         }
 
+        .selection_container {
+            display: flex
+        }
+
+        .properties_container {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-top: 10px;
+            background-color: #726f6b;
+            border-radius: 2px;
+        }
+
+        input[type="checkbox"] {
+            accent-color: #3498db;
+        }
+
+        select {
+            background-color: #383838;
+            border: 3px solid black;
+            margin-bottom: 10px;
+            color: aliceblue
+        }
 
     </style>
     <link rel="stylesheet" href="/assets/css/global.css">
@@ -78,12 +101,39 @@
                     Light
                 </label>
                 </div>
-               
+                <div class="properties_container">
+                    <label>
+                        Display name
+                        <input type="checkbox" id="displayname" checked>
+                    </label>
+                    <label>
+                        Commits
+                        <input type="checkbox" id="commits" checked>
+                    </label>
+                    <label>
+                        Total stars
+                        <input type="checkbox" id="total_stars" checked>
+                    </label>
+                    <label>
+                        Pull requests
+                        <input type="checkbox" id="pull_requests" checked>
+                    </label>
+
+                </div>
             </form>
         </div>
-        <div class="code_showcase_container">
+    <div id="preview-container" hidden>
+        <h2>live preview</h2>
+        <img src="" id="card-preview" alt="Generated Github card preview">
+    </div>
+    <div class="code_showcase_container">
             <h1>Code</h1>
-            <p>Copy the code bellow and paste it in to your README.md</p>
+            <p>Copy the code, and use it anywhere you want.</p>
+            <select id="showcase_format">
+                <option value="markdown">Markdown</option>
+                <option value="html">HTML</option>
+                <option value="direct_link">Direct link</option>
+            </select>
             <div class="code_showcase">
                 <code>
                     Generate the card first!
@@ -97,10 +147,6 @@
                 </button>
             </div>
         </div>
-    </div>
-    <div id="preview-container" hidden>
-        <p>live preview</p>
-        <img src="" id="card-preview" alt="Generated Github card preview">
     </div>
     <footer>
         <div class="footer_container">
